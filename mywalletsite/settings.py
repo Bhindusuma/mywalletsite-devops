@@ -25,7 +25,17 @@ SECRET_KEY = 'django-insecure-$sjeb_-92m%+c8xo4+34n7&5prc0t%7@hmx2b6iw&i7honi=pu
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+import os
+
+# ALLOWED_HOSTS: "*" means allow everything; otherwise comma-separated list
+_allowed = os.getenv("DJANGO_ALLOWED_HOSTS", "*").strip()
+ALLOWED_HOSTS = ["*"] if _allowed == "*" else [h.strip() for h in _allowed.split(",") if h.strip()]
+
+# CSRF_TRUSTED_ORIGINS must include scheme (http:// or https://)
+CSRF_TRUSTED_ORIGINS = [
+    x.strip() for x in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if x.strip()
+]
+
 
 
 # Application definition
